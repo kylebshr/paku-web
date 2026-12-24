@@ -257,6 +257,15 @@ p {
     margin-bottom: 20px;
 }
 
+.faq-steps {
+    list-style-position: outside;
+    padding-left: 1.5em;
+}
+
+.faq-steps li {
+    margin-bottom: 8px;
+}
+
 .donation-list {
     list-style: none;
     margin-top: 30px;
