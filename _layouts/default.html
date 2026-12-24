@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"{% if page.html_class %} class="{{ page.html_class }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  {%- if page.noindex %}
+  <meta name="robots" content="noindex">
+  {%- else %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {%- endif %}
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Paku for PurpleAir">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:image" content="{{ '/images/widget-card.png' | absolute_url }}">
+
+  <meta name="twitter:card" content="{{ page.twitter_card | default: 'summary' }}">
+  <meta name="twitter:title" content="{{ page.title }}">
+  <meta name="twitter:description" content="{{ page.description }}">
+  <meta name="twitter:image" content="{{ page.twitter_image | default: '/android-chrome-256x256.png' | absolute_url }}">
+
+  <!-- viewport-fit=cover: without it Safari fills the safe-area gap with a
+       solid bar instead of letting the page reach the toolbar. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1{% if page.html_class == 'body-flow' %}, viewport-fit=cover{% endif %}">
+  {%- if page.url == '/' %}
+  <meta name="apple-itunes-app" content="app-id=1534130193">
+  <meta name="google-site-verification" content="dMnkwtbbr39uwEOYzt8DTNLsD8zSoCp0sEQG5I8cwHk">
+  {%- endif %}
+
+  <!-- Inter is the body face on non-Apple platforms; Apple devices use the
+       system font (-apple-system matches first in the font stack). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/css/normalize.css">
+  <link rel="stylesheet" href="/css/skeleton.css">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/light.css">
+
+  <!-- Safari 26 ignores these and samples the root background-color instead,
+       but Chrome and older Safari still use them. Keep in sync with the
+       --background values in the CSS. -->
+  <meta name="theme-color" content="{{ page.theme_color_dark | default: '#181820' }}" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="{{ page.theme_color | default: 'white' }}">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5739ec">
+  <meta name="msapplication-TileColor" content="#ffffff">
+
+  <script src="https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js" data-app-id="C65919C7-3E1A-4C1C-BBCB-D43E38E60406"></script>
+</head>
+<body>
+
+{{ content }}
+  {% include footer.html %}
+
+</body>
+</html>

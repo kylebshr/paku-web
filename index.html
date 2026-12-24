@@ -1,95 +1,41 @@
 ---
+layout: default
+html_class: body-flow
+title: "Paku for PurpleAir - Air Quality App and Widget"
+description: "Hyper-local air quality with widgets, alerts, and Live Activities in a fast, native app for iPhone, iPad, Apple Watch, and Mac. Powered by PurpleAir, AirNow, and AirGradient sensors."
+twitter_card: summary_large_image
+twitter_image: /images/widget-card.png
+theme_color: "#f7f2ff"
+theme_color_dark: "#1f1933"
 ---
-<!DOCTYPE html>
-<html lang="en" class="body-flow">
-<head>
-  <meta charset="utf-8">
-
-  <!-- HTML Meta Tags -->
-  <title>Paku for PurpleAir - Air Quality App and Widget</title>
-  <meta name="description" content="Hyper-local air quality with widgets, alerts, and Live Activities in a fast, native app for iPhone, iPad, Apple Watch, and Mac. Powered by PurpleAir, AirNow, and AirGradient sensors.">
-  <meta name="keywords" content="aqi,air,quality,index,fire,smoke,purple,air,purpleair,airgradient,airnow">
-
-  <!-- Facebook Meta Tags -->
-  <meta property="og:url" content="https://paku.app">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Paku for PurpleAir - Air Quality App and Widget">
-  <meta property="og:description" content="Hyper-local air quality with widgets, alerts, and Live Activities in a fast, native app for iPhone, iPad, Apple Watch, and Mac. Powered by PurpleAir, AirNow, and AirGradient sensors.">
-  <meta property="og:image" content="https://paku.app/images/widget-card.png">
-
-  <!-- Twitter Meta Tags -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta property="twitter:domain" content="paku.app">
-  <meta property="twitter:url" content="https://paku.app">
-  <meta name="twitter:title" content="Paku for PurpleAir - Air Quality App and Widget">
-  <meta name="twitter:description" content="Hyper-local air quality with widgets, alerts, and Live Activities in a fast, native app for iPhone, iPad, Apple Watch, and Mac. Powered by PurpleAir, AirNow, and AirGradient sensors.">
-  <meta name="twitter:image" content="https://paku.app/images/widget-card.png">
-
-  <!-- viewport-fit=cover: without it Safari fills the safe-area gap with a
-       solid bar instead of letting the page reach the toolbar. -->
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="apple-itunes-app" content="app-id=1534130193">
-
-  <!-- Inter is the body face on non-Apple platforms; Apple devices use the
-       system font (-apple-system matches first in the font stack). -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/normalize.css">
-  <link rel="stylesheet" href="css/skeleton.css">
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/light.css">
-
-  <!-- Safari 26 ignores these and samples the root background-color instead,
-       but Chrome and older Safari still use them. Keep in sync with the
-       --background values in main.css. -->
-  <meta name="theme-color" content="#1f1933" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f7f2ff">
-
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5739ec">
-  <meta name="msapplication-TileColor" content="#ffffff">
-
-  <script src="https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js" data-app-id="C65919C7-3E1A-4C1C-BBCB-D43E38E60406"></script>
-  <meta name="google-site-verification" content="dMnkwtbbr39uwEOYzt8DTNLsD8zSoCp0sEQG5I8cwHk" />
-
-  <style>
-    .container {
-      max-width: 1140px;
-    }
-  </style>
-
-</head>
-<body>
+  <main>
 
   <div class="header-container">
     <div class="container">
-      <div class="row image-row">
-        <div class="five columns" style="display: inline-block; float: none; vertical-align: middle;">
+      <div class="row image-row hero-row">
+        <div class="five columns">
           <a href="https://apps.apple.com/app/apple-store/id1534130193?pt=117796349&ct=pakuweb&mt=8">
-            <picture>
-              <source style="margin-left: auto; margin-right: auto; display: block;">
-                <img src="images/app-icon-web.webp" width="100" height="100" alt="The Paku logo, an icon that represents wind">
-            </picture>
+            <img src="/images/app-icon-web.webp" width="100" height="100" alt="The Paku logo, an icon that represents wind">
           </a>
           <br>
           <h1 style="margin-bottom: 0.5em; margin-top: 0.5em;">Paku for PurpleAir</h1>
-          <h4>Hyper-local air quality with widgets, alerts, and Live&nbsp;Activities in a fast, native&nbsp;app.</h4>
+          <p class="lede">Hyper-local air quality with widgets, alerts, and Live Activities in a fast, native app.</p>
           <br>
-          <a href="https://apps.apple.com/app/apple-store/id1534130193?pt=117796349&ct=pakuweb&mt=8"><img width="150px" src="images/app-store-badge.svg" alt="Download on the App Store"></a>
+          <a href="https://apps.apple.com/app/apple-store/id1534130193?pt=117796349&ct=pakuweb&mt=8"><img width="150px" src="/images/app-store-badge.svg" alt="Download on the App Store"></a>
           <p class="rating"><span class="rating-stars" aria-hidden="true">★★★★★</span> 4.7 · 11,000+ ratings</p>
         </div>
-        <img class="seven columns devices" style="display: inline-block; vertical-align: middle; object-fit: contain;" src="images/devices.webp" alt="A MacBook, iPad, iPhone and Apple Watch all running Paku, an air quality app.">
+        <img class="seven columns devices" width="3000" height="1713"
+          src="/images/devices.webp"
+          srcset="/images/devices-800.webp 800w, /images/devices-1300.webp 1300w, /images/devices-2000.webp 2000w"
+          sizes="(min-width: 1425px) 646px, (min-width: 900px) 46vw, (min-width: 400px) 85vw, calc(100vw - 40px)"
+          alt="A MacBook, iPad, iPhone and Apple Watch all running Paku, an air quality app.">
       </div>
     </div>
   </div>
 
   <div class="container">
     <div class="press-strip">
-      <h4 class="press-strip-label">Featured in</h4>
+      <p class="lede press-strip-label">Featured in</p>
       <div class="press-logos">
         <a class="press-logo press-logo-wapo" href="https://www.washingtonpost.com/technology/2023/06/07/best-air-quality-apps-wildfire-smoke/" target="_blank" aria-label="The Washington Post">{% include press/wapo.svg %}</a>
         <a class="press-logo press-logo-macstories" href="https://www.macstories.net/reviews/paku-hyper-local-air-quality-tracking-on-every-apple-platform//" target="_blank" aria-label="MacStories">{% include press/macstories.svg %}</a>
@@ -111,15 +57,15 @@
       <div class="six columns">
         <div class="screenshot">
           <picture>
-            <source srcset="images/sf-home-dark-framed.webp" media="(prefers-color-scheme:dark)">
-            <img class="left-screenshot screenshot-img" loading="lazy" src="images/sf-home-framed.webp" alt="Screenshot showing a map of San Francisco with PurpleAir sensors showing air quality on the map.">
+            <source srcset="/images/sf-home-dark-framed.webp" media="(prefers-color-scheme:dark)">
+            <img class="left-screenshot screenshot-img" loading="lazy" src="/images/sf-home-framed.webp" alt="Screenshot showing a map of San Francisco with PurpleAir sensors showing air quality on the map.">
           </picture>
         </div>
       </div>
       <div class="six columns paragraph">
         <div>
-          <h1>Like a breath of fresh&nbsp;air</h1>
-          <h4>Fast and lightweight, Paku loads every sensor on the map instantly.</h4>
+          <h2>Like a breath of fresh air</h2>
+          <p class="lede">Fast and lightweight, Paku loads every sensor on the map instantly.</p>
         </div>
       </div>
     </div>
@@ -129,14 +75,14 @@
     <div class="row image-row">
       <div class="six columns paragraph">
         <div>
-        <h1>Gorgeous Charts and Widgets</h1>
-        <h4>See how air quality, temperature, and humidity are trending with up to one week of historical data.</h4>
+        <h2>Gorgeous Charts and Widgets</h2>
+        <p class="lede">See how air quality, temperature, and humidity are trending with up to one week of historical data.</p>
         </div>
       </div>
       <div class="six columns">
         <div class="screenshot">
           <picture>
-            <img class="right-screenshot screenshot-img" loading="lazy" src="images/home-widgets-framed.webp" alt="Screenshot of chart widgets on the iOS home screen for AQI, temperature, and raw PM10.0.">
+            <img class="right-screenshot screenshot-img" loading="lazy" src="/images/home-widgets-framed.webp" alt="Screenshot of chart widgets on the iOS home screen for AQI, temperature, and raw PM10.0.">
           </picture>
         </div>
       </div>
@@ -148,14 +94,14 @@
       <div class="six columns">
         <div class="screenshot">
           <picture>
-            <img class="left-screenshot screenshot-img screenshot-img-clipped-bottom" loading="lazy" src="images/lock-widgets-framed.webp" alt="Screenshot of an iPhone lock screen with a notification regarding bad air quality from Paku.">
+            <img class="left-screenshot screenshot-img screenshot-img-clipped-bottom" loading="lazy" src="/images/lock-widgets-framed.webp" alt="Screenshot of an iPhone lock screen with a notification regarding bad air quality from Paku.">
           </picture>
         </div>
       </div>
       <div class="six columns paragraph">
         <div>
-          <h1>Stay In-the-Know</h1>
-          <h4>Set up alerts and get real-time notifications when air quality goes south. Monitor changes with Live Activities.</h4>
+          <h2>Stay In-the-Know</h2>
+          <p class="lede">Set up alerts and get <span style="white-space: nowrap;">real-time</span> notifications when air quality goes south. Monitor changes with Live Activities.</p>
         </div>
       </div>
     </div>
@@ -165,18 +111,18 @@
     <div class="row image-row">
       <div class="six columns paragraph">
         <div>
-          <h1>Everything Else</h1>
-          <h4>Favorites. Private sensors. watchOS and macOS support. Paku can do it all. Missing a feature you’d like? <a href="mailto: support@paku.app">Reach&nbsp;out&nbsp;↗</a></h4>
+          <h2>Everything Else</h2>
+          <p class="lede">Favorites. Private sensors. watchOS and macOS support. Paku can do it all. Missing a feature you’d like? <a href="mailto:support@paku.app">Reach&nbsp;out&nbsp;↗</a></p>
           <br>
-          <a href="https://apps.apple.com/app/apple-store/id1534130193?pt=117796349&ct=pakuweb&mt=8"><img width="150px" src="images/app-store-badge.svg" alt="Download on the App Store"></a>
+          <a href="https://apps.apple.com/app/apple-store/id1534130193?pt=117796349&ct=pakuweb&mt=8"><img width="150px" src="/images/app-store-badge.svg" alt="Download on the App Store"></a>
           <p class="rating"><span class="rating-stars" aria-hidden="true">★★★★★</span> 4.7 · 11,000+ ratings</p>
         </div>
       </div>
       <div class="six columns">
         <div class="screenshot">
           <picture>
-            <source srcset="images/bay-temperature-dark-framed.webp" media="(prefers-color-scheme:dark)">
-            <img class="right-screenshot screenshot-img" loading="lazy" src="images/bay-temperature-framed.webp" alt="Screenshot of a map of the San Francisco Bay Area showing temperature readings, with a menu for switching between air quality, temperature, humidity, and PM2.5.">
+            <source srcset="/images/bay-temperature-dark-framed.webp" media="(prefers-color-scheme:dark)">
+            <img class="right-screenshot screenshot-img" loading="lazy" src="/images/bay-temperature-framed.webp" alt="Screenshot of a map of the San Francisco Bay Area showing temperature readings, with a menu for switching between air quality, temperature, humidity, and PM2.5.">
           </picture>
         </div>
       </div>
@@ -186,47 +132,38 @@
   <div class="container body-container">
     <div class="row press">
       <div class="five columns">
-        <h1>In the Press</h1>
+        <h2>Made by one person</h2>
       </div>
       <div class="seven columns">
-        <h4>
-          The Washington Post: <a href="https://www.washingtonpost.com/technology/2023/06/07/best-air-quality-apps-wildfire-smoke/" target="_blank">Best apps to check air quality near you&nbsp;↗</a> and <a href="https://www.washingtonpost.com/technology/2023/02/23/best-weather-apps/" target="_blank">how to choose the best weather app&nbsp;↗</a>
-        </h4>
-        <h4>
-          MacStories: <a href="https://www.macstories.net/reviews/paku-hyper-local-air-quality-tracking-on-every-apple-platform//" target="_blank">Hyper-Local Air Quality Tracking on Every Apple Platform&nbsp;↗</a>
-        </h4>
-        <h4>
-          SixColors: <a href="https://sixcolors.com/member/2021/07/getting-a-handle-on-outdoor-air-quality/" target="_blank">Getting a handle on outdoor air quality&nbsp;↗</a>
-        </h4>
-        <h4>
-          Macworld: <a href="https://www.macworld.com/article/1069071/ios-16-lock-screen-widget-third-party-apps.html" target="_blank">The best apps with Lock Screen widgets&nbsp;↗</a>
-        </h4>
-        <h4>
-          MacRumors: <a href="https://www.macrumors.com/guide/ios-16-lock-screen-widget-apps/" target="_blank">Apps that have added iOS 16 Lock Screen widget support&nbsp;↗</a>
-        </h4>
-        <h4>
-          Mashable: <a href="https://mashable.com/article/los-angeles-wildfires-how-to-check-air-quality-near-you" target="_blank">How to check the air quality near you&nbsp;↗</a>
-        </h4>
-        <h4>
-          PurpleAir Blog: <a href="https://www2.purpleair.com/blogs/blog-home/the-paku-app-view-purpleair-air-quality-data" target="_blank">The Paku App: View PurpleAir Air Quality Data&nbsp;↗</a>
-        </h4>
-        <h4>
-          Apple Developer: <a href="https://developer.apple.com/articles/paku/" target="_blank">How Paku on Apple Watch helps people breathe easy&nbsp;↗</a>
-        </h4>
-        <h4>
-          Springboard: <a href="https://darylbaxter.com/posts/app-picks-july-2026/" target="_blank">App Picks July 2026&nbsp;↗</a>
-        </h4>
-        <h4>
-          Lickability: <a href="https://lickability.com/blog/single-serving-apps/" target="_blank">Single-Serving Apps&nbsp;↗</a>
-        </h4>
-        <h4>
-          Lex on Tech: <a href="https://lexontech.org/paku-offers-a-high-quality-look-at-air-quality" target="_blank">Paku offers a high quality look at air quality&nbsp;↗</a>
-        </h4>
+        <p class="lede">Hi, I’m <a href="https://kylebashour.com" target="_blank">Kyle</a>. I make Paku in Portland, and I use it every day. No growth team, no engagement tricks, and no account to create.</p>
+        <p class="lede">Each month, at least 15% of Paku’s recurring revenue goes to an organization fighting climate change or reducing the impact of wildfires. <a href="/giving/">See every donation</a></p>
       </div>
     </div>
   </div>
 
-  {% include footer.html %}
+  <div class="container body-container">
+    <div class="row press">
+      <div class="five columns">
+        <h2>In the Press</h2>
+      </div>
+      <div class="seven columns">
+        <ul class="press-list">
+          <li>The Washington Post: <a href="https://www.washingtonpost.com/technology/2023/06/07/best-air-quality-apps-wildfire-smoke/" target="_blank">Best apps to check air quality near you&nbsp;↗</a> and <a href="https://www.washingtonpost.com/technology/2023/02/23/best-weather-apps/" target="_blank">how to choose the best weather app&nbsp;↗</a></li>
+          <li>MacStories: <a href="https://www.macstories.net/reviews/paku-hyper-local-air-quality-tracking-on-every-apple-platform//" target="_blank">Hyper-Local Air Quality Tracking on Every Apple Platform&nbsp;↗</a></li>
+          <li>Six Colors: <a href="https://sixcolors.com/member/2021/07/getting-a-handle-on-outdoor-air-quality/" target="_blank">Getting a handle on outdoor air quality&nbsp;↗</a></li>
+          <li>Macworld: <a href="https://www.macworld.com/article/1069071/ios-16-lock-screen-widget-third-party-apps.html" target="_blank">The best apps with Lock Screen widgets&nbsp;↗</a></li>
+          <li>MacRumors: <a href="https://www.macrumors.com/guide/ios-16-lock-screen-widget-apps/" target="_blank">Apps that have added iOS 16 Lock Screen widget support&nbsp;↗</a></li>
+          <li>Mashable: <a href="https://mashable.com/article/los-angeles-wildfires-how-to-check-air-quality-near-you" target="_blank">How to check the air quality near you&nbsp;↗</a></li>
+          <li>PurpleAir Blog: <a href="https://www2.purpleair.com/blogs/blog-home/the-paku-app-view-purpleair-air-quality-data" target="_blank">The Paku App: View PurpleAir Air Quality Data&nbsp;↗</a></li>
+          <li>Apple Developer: <a href="https://developer.apple.com/articles/paku/" target="_blank">How Paku on Apple Watch helps people breathe easy&nbsp;↗</a></li>
+          <li>Springboard: <a href="https://darylbaxter.com/posts/app-picks-july-2026/" target="_blank">App Picks July 2026&nbsp;↗</a></li>
+          <li>Lickability: <a href="https://lickability.com/blog/single-serving-apps/" target="_blank">Single-Serving Apps&nbsp;↗</a></li>
+          <li>Lex on Tech: <a href="https://lexontech.org/paku-offers-a-high-quality-look-at-air-quality" target="_blank">Paku offers a high quality look at air quality&nbsp;↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
 
-</body>
-</html>
+  </main>
+
+  {% include structured-data.html %}

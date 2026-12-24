@@ -1,135 +1,87 @@
 ---
+layout: page
+title: "Paku - Frequently Asked Questions"
+description: "Answers to common questions about Paku, the air quality app for PurpleAir and AirGradient sensors: why readings differ from PurpleAir.com, why a sensor is missing or grey, how widgets, alerts, and Paku Pro work, and more."
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<h1>Frequently Asked Questions</h1>
 
-  <meta charset="utf-8">
-  <title>Paku - Frequently Asked Questions</title>
-  <meta name="description" content="Answers to common questions about Paku, the air quality app for PurpleAir and AirGradient sensors: why readings differ from PurpleAir.com, why a sensor is missing or grey, how widgets, alerts, and Paku Pro work, and more.">
+<h2 id="purpleair">Is Paku made by PurpleAir?</h2>
 
-  <meta property="og:image" content="https://paku.app/images/widget-card.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:image" content="https://paku.app/android-chrome-256x256.png">
+<p>No, Paku is an independent app. You don’t need Paku Pro for your sensor to work.</p>
 
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<p>For help with a PurpleAir sensor, start with their guides to <a href="https://community.purpleair.com/t/sensor-wifi-and-registration/182" target="_blank">setting up and registering</a>, <a href="https://community.purpleair.com/t/update-registration-details/183" target="_blank">moving or renaming</a>, or <a href="https://community.purpleair.com/t/reassigning-your-sensors-current-wifi-network/129" target="_blank">changing WiFi</a>. If those don’t help, email PurpleAir at <a href="mailto:contact@purpleair.com">contact@purpleair.com</a>.</p>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
-  <link rel="stylesheet" href="../css/normalize.css">
-  <link rel="stylesheet" href="../css/skeleton.css">
-  <link rel="stylesheet" href="../css/main.css">
-  <link rel="stylesheet" href="../css/light.css">
+<h2 id="different-numbers">Why don’t the numbers on Paku match PurpleAir.com?</h2>
 
-  <meta name="theme-color" content="#181820" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="white">
+<p>Check that both use the same correction and averaging period, in Settings → AQI Settings. Paku defaults to the US EPA correction, with real-time readings in the app and a 10-minute average in widgets, so those two can differ as well. Small differences are normal.</p>
 
-  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-  <link rel="manifest" href="../site.webmanifest">
-  <link rel="mask-icon" href="../safari-pinned-tab.svg" color="#5739ec">
-  <meta name="msapplication-TileColor" content="#ffffff">
+<p>
+  <picture>
+    <source srcset="/images/faq-aqi-settings-dark.webp" media="(prefers-color-scheme: dark)"><img class="faq-img" src="/images/faq-aqi-settings.webp" width="786" height="526" style="height: auto" alt="Paku’s AQI Settings screen, showing App Averaging Period, Widget Averaging Period, and Correction, which is set to US EPA.">
+  </picture>
+</p>
 
-  <script src="https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js" data-app-id="C65919C7-3E1A-4C1C-BBCB-D43E38E60406"></script>
+<p>If a sensor’s temperature is consistently off, open it and choose “Add Temperature Offset” from the ⋯ menu.</p>
 
-</head>
-<body>
+<p>Using AirGradient? Its dashboard may not apply the EPA correction. Set Correction to “None” in Paku to compare.</p>
 
-  <div class="container">
+<h2 id="missing-sensor">Why isn’t my sensor showing up?</h2>
 
-    <div class="row">
-      <div class="twelve columns" style="margin-top: 10%">
+<ol class="faq-steps">
+  <li>Check that it’s online and public on <a href="https://map.purpleair.com" target="_blank">PurpleAir’s</a> or AirGradient’s map. New AirGradient sensors can take up to 48 hours to appear in Paku.</li>
+  <li>Paku shows outdoor sensors by default. Tap the sun button on the map to choose Indoor or Both.</li>
+  <li>Turn off “Hide Inaccurate Sensors” in Settings → Map Display.</li>
+  <li>Search for it by name or ID. Favorite it to keep it on the map.</li>
+  <li>For PurpleAir sensors, tap “Refresh Sensors” in Settings → Troubleshooting.</li>
+  <li>Still missing? Delete and reinstall Paku.</li>
+</ol>
 
-        <a href="../index.html"><img src="../images/app-icon-web.webp" width="100" height="100" alt="The Paku logo, an icon that represents wind"></a>
+<p>If your sensor is private, you need to add it to Paku yourself.</p>
 
-        <br>
-        <br>
+<h2 id="private-sensors">How do I add a private sensor?</h2>
 
-        <h1>Frequently Asked Questions</h1>
+<p>Go to Settings → Private Sensors (requires Paku Pro). Enter the sensor’s MAC address and the email used to register it, both of which are in PurpleAir’s confirmation email. The sensor needs a name and location set with PurpleAir.</p>
 
-        <h5>Is Paku made by PurpleAir?</h5>
+<p>To remove a private sensor, tap ⋯ → Remove.</p>
 
-        <p>No, Paku is an independent app. You don’t need Paku Pro for your sensor to work.</p>
+<h2 id="grey-sensors">Why are some sensors grey or faded?</h2>
 
-        <p>For help with a PurpleAir sensor, start with their guides to <a href="https://community.purpleair.com/t/sensor-wifi-and-registration/182" target="_blank">setting up and registering</a>, <a href="https://community.purpleair.com/t/update-registration-details/183" target="_blank">moving or renaming</a>, or <a href="https://community.purpleair.com/t/reassigning-your-sensors-current-wifi-network/129" target="_blank">changing WiFi</a>. If those don’t help, email PurpleAir at <a href="mailto:contact@purpleair.com">contact@purpleair.com</a>.</p>
+<p>Grey sensors haven’t reported recently. Faded sensors have low confidence, so their readings may be inaccurate. Tap one for details. If it’s yours, check its power and WiFi, or see if it needs <a href="https://community.purpleair.com/t/sensor-maintenance/1531" target="_blank">cleaning</a>.</p>
 
-        <h5>Why don’t the numbers on Paku match PurpleAir.com?</h5>
+<p>By default, Paku hides offline and very low-confidence sensors unless they’re favorites. You can change this with “Hide Inaccurate Sensors” in Settings → Map Display.</p>
 
-        <p>Check that both use the same correction and averaging period, in Settings → AQI Settings. Paku defaults to the US EPA correction, with real-time readings in the app and a 10-minute average in widgets, so those two can differ as well. Small differences are normal.</p>
+<p>If sensors everywhere are grey or missing, PurpleAir’s data feed may be down, even if their website works. You don’t need to reinstall Paku.</p>
 
-        <p>
-          <picture>
-            <source srcset="../images/faq-aqi-settings-dark.webp" media="(prefers-color-scheme: dark)"><img class="faq-img" src="../images/faq-aqi-settings.webp" width="786" height="526" style="height: auto" alt="Paku’s AQI Settings screen, showing App Averaging Period, Widget Averaging Period, and Correction, which is set to US EPA.">
-          </picture>
-        </p>
+<h2 id="nearby">Why isn’t “Nearby” using the closest sensor?</h2>
 
-        <p>If a sensor’s temperature is consistently off, open it and choose “Add Temperature Offset” from the ⋯ menu.</p>
+<p>Nearby only uses outdoor sensors that are reporting. Smart Select may also skip one that reads very differently from its neighbors. Turn it off in Settings to use the closest one.</p>
 
-        <p>Using AirGradient? Its dashboard may not apply the EPA correction. Set Correction to “None” in Paku to compare.</p>
+<h2 id="alerts">Why didn’t I get an alert?</h2>
 
-        <h5>Why isn’t my sensor showing up?</h5>
+<p>You’ll get a confirmation when you add an alert, then another notification when the AQI crosses your threshold or reaches a more serious level. Alerts use a 10-minute average by default, and pause while a sensor is offline.</p>
 
-        <ol class="faq-steps">
-          <li>Check that it’s online and public on <a href="https://map.purpleair.com" target="_blank">PurpleAir’s</a> or AirGradient’s map. New AirGradient sensors can take up to 48 hours to appear in Paku.</li>
-          <li>Paku shows outdoor sensors by default. Tap the sun button on the map to choose Indoor or Both.</li>
-          <li>Turn off “Hide Inaccurate Sensors” in Settings → Map Display.</li>
-          <li>Search for it by name or ID. Favorite it to keep it on the map.</li>
-          <li>For PurpleAir sensors, tap “Refresh Sensors” in Settings → Troubleshooting.</li>
-          <li>Still missing? Delete and reinstall Paku.</li>
-        </ol>
+<p>For Nearby Alerts, set location access to “Always” and check that they’re on for the device you carry.</p>
 
-        <p>If your sensor is private, you need to add it to Paku yourself.</p>
+<h2 id="widgets">How do I add a widget or choose its sensor?</h2>
 
-        <h5>How do I add a private sensor?</h5>
+<p>Touch and hold the Home Screen, tap Edit → Add Widget, and search for Paku. AQI and temperature are separate widgets. To pick a sensor, tap the widget while editing.</p>
 
-        <p>Go to Settings → Private Sensors (requires Paku Pro). Enter the sensor’s MAC address and the email used to register it, both of which are in PurpleAir’s confirmation email. The sensor needs a name and location set with PurpleAir.</p>
+<p>All widgets are free, but showing a private sensor requires Paku Pro.</p>
 
-        <p>To remove a private sensor, tap ⋯ → Remove.</p>
+<h2 id="blank-widget">Why is my widget or complication blank?</h2>
 
-        <h5>Why are some sensors grey or faded?</h5>
+<p>Restart your iPhone or Apple Watch, then remove the widget or complication and add it again. On Apple Watch, check that Paku is installed on the watch itself. If that doesn’t work, reinstall Paku.</p>
 
-        <p>Grey sensors haven’t reported recently. Faded sensors have low confidence, so their readings may be inaccurate. Tap one for details. If it’s yours, check its power and WiFi, or see if it needs <a href="https://community.purpleair.com/t/sensor-maintenance/1531" target="_blank">cleaning</a>.</p>
+<h2 id="restore-pro">I bought Pro, but Paku still asks me to upgrade</h2>
 
-        <p>By default, Paku hides offline and very low-confidence sensors unless they’re favorites. You can change this with “Hide Inaccurate Sensors” in Settings → Map Display.</p>
+<p>Go to Settings → Troubleshooting → Restore Purchases, then restart Paku.</p>
 
-        <p>If sensors everywhere are grey or missing, PurpleAir’s data feed may be down, even if their website works. You don’t need to reinstall Paku.</p>
+<p>If you share an Apple ID for purchases but use separate iCloud accounts, Pro can keep switching between devices. Use Apple’s Family Sharing instead.</p>
 
-        <h5>Why isn’t “Nearby” using the closest sensor?</h5>
+<h2 id="cancel-refund">How do I cancel or get a refund?</h2>
 
-        <p>Nearby only uses outdoor sensors that are reporting. Smart Select may also skip one that reads very differently from its neighbors. Turn it off in Settings to use the closest one.</p>
+<p>Apple handles all billing, so Paku can’t cancel or refund a purchase for you. To cancel, go to Settings → Manage Membership → Manage Subscription, or use your App Store subscriptions. Request a refund at <a href="https://support.apple.com/billing" target="_blank">support.apple.com/billing</a>.</p>
 
-        <h5>Why didn’t I get an alert?</h5>
+<h2 id="contact">Still need help?</h2>
 
-        <p>You’ll get a confirmation when you add an alert, then another notification when the AQI crosses your threshold or reaches a more serious level. Alerts use a 10-minute average by default, and pause while a sensor is offline.</p>
-
-        <p>For Nearby Alerts, set location access to “Always” and check that they’re on for the device you carry.</p>
-
-        <h5>How do I add a widget or choose its sensor?</h5>
-
-        <p>Touch and hold the Home Screen, tap Edit → Add Widget, and search for Paku. AQI and temperature are separate widgets. To pick a sensor, tap the widget while editing.</p>
-
-        <p>All widgets are free, but showing a private sensor requires Paku Pro.</p>
-
-        <h5>Why is my widget or complication blank?</h5>
-
-        <p>Restart your iPhone or Apple Watch, then remove the widget or complication and add it again. On Apple Watch, check that Paku is installed on the watch itself. If that doesn’t work, reinstall Paku.</p>
-
-        <h5>I bought Pro, but Paku still asks me to upgrade</h5>
-
-        <p>Go to Settings → Troubleshooting → Restore Purchases, then restart Paku.</p>
-
-        <p>If you share an Apple ID for purchases but use separate iCloud accounts, Pro can keep switching between devices. Use Apple’s Family Sharing instead.</p>
-
-        <h5>How do I cancel or get a refund?</h5>
-
-        <p>Apple handles all billing, so Paku can’t cancel or refund a purchase for you. To cancel, go to Settings → Manage Membership → Manage Subscription, or use your App Store subscriptions. Request a refund at <a href="https://support.apple.com/billing" target="_blank">support.apple.com/billing</a>.</p>
-      </div>
-    </div>
-  </div>
-
-  {% include footer.html %}
-
-</body>
-</html>
+<p>Email <a href="mailto:support@paku.app">support@paku.app</a>.</p>

@@ -48,6 +48,10 @@ html.body-flow body {
   }
 }
 
+.body-flow .container {
+    max-width: 1140px;
+}
+
 .hide-mobile {
     display: none;
 }
@@ -60,6 +64,21 @@ html.body-flow body {
 
 .devices {
     margin-top: 2em;
+    height: auto;
+    object-fit: contain;
+}
+
+/* The hero stays stacked until its text column is wide enough to read well,
+   later than the rest of the grid (680px). */
+@media (max-width: 899px) {
+  .image-row.hero-row {
+    display: block;
+  }
+
+  .hero-row .columns {
+    width: 100%;
+    margin-left: 0;
+  }
 }
 
 .body-container {
@@ -223,19 +242,107 @@ html.body-flow body {
     height: calc(100% - 32px);
 }
 
-h1 {
+h1,
+h2 {
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     font-weight: 700;
     opacity: 0.85;
 }
 
-h3 {
-    opacity: 0.85;
+h1,
+h2,
+.lede {
+    text-wrap: balance;
 }
 
-h4 {
-    font-weight: 400;
+/* Homepage section titles match the hero title. */
+.body-flow h2 {
+    font-size: 4rem;
+    line-height: 1.2;
+}
+
+/* Large intro text on the homepage. */
+.lede,
+.press-list li {
+    font-size: 2.4rem;
+    line-height: 1.35;
+    letter-spacing: normal;
+    margin-bottom: 2rem;
     opacity: 0.9;
+}
+
+.press-list {
+    list-style: none;
+}
+
+@media (min-width: 550px) {
+  .body-flow h2 {
+    font-size: 4.5rem;
+  }
+
+  .lede,
+  .press-list li {
+    font-size: 3rem;
+  }
+}
+
+/* Subpages: header, then a single column of text. */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 32px;
+    padding-bottom: 48px;
+}
+
+/* Skeleton's clearfix would otherwise count as a third flex item. */
+.site-header::after {
+    content: none;
+}
+
+.site-header-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.site-header-badge {
+    display: block;
+    height: 40px;
+}
+
+.page-content h2 {
+    font-size: 1.8rem;
+    line-height: 1.5;
+    color: var(--secondary-text);
+    opacity: 1;
+}
+
+@media (min-width: 550px) {
+  .page-content h2 {
+    font-size: 2.4rem;
+  }
+}
+
+.last-updated {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--secondary-text);
+}
+
+.press-gallery {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 2.5rem;
+}
+
+.press-gallery img {
+    width: calc((100% - 32px) / 3);
+    height: auto;
+    align-self: flex-start;
 }
 
 p {
