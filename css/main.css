@@ -16,7 +16,7 @@
 
 /* One continuous backdrop for the whole page (hero through footer): soft
    glows drift from side to side down the page, so there are no hard band
-   edges to break. The top two layers rebuild the old hero gradient.
+   edges to break. The top two layers are the hero glow.
    Lives on <html> so it propagates to the canvas, which fills the
    overscroll area.
 
@@ -24,16 +24,33 @@
    only and ignores background-image, so the gradient itself can never reach
    the nav bar. Instead the base color carries a hint of the glow, so the
    flat color Safari picks blends into the wash rather than reading as a
-   white/near-black band against it. */
+   white/near-black band against it.
+
+   The hero glows meet that color without a seam: each one's vertical radius
+   equals its distance from the top, so it reaches zero exactly where the bar
+   ends, and --glow-eased (smoothstep) makes it slow in rather than ramp.
+   Keep each radius and y position equal when changing them. */
 html.body-flow {
     --background: #1f1933;
     --glow-soft: color-mix(in srgb, var(--glow) 45%, transparent);
+    --glow-eased:
+        color-mix(in srgb, var(--glow) 45.0%, transparent) 0%,
+        color-mix(in srgb, var(--glow) 43.7%, transparent) 10%,
+        color-mix(in srgb, var(--glow) 40.3%, transparent) 20%,
+        color-mix(in srgb, var(--glow) 35.3%, transparent) 30%,
+        color-mix(in srgb, var(--glow) 29.2%, transparent) 40%,
+        color-mix(in srgb, var(--glow) 22.5%, transparent) 50%,
+        color-mix(in srgb, var(--glow) 15.8%, transparent) 60%,
+        color-mix(in srgb, var(--glow) 9.7%, transparent) 70%,
+        color-mix(in srgb, var(--glow) 4.7%, transparent) 80%,
+        color-mix(in srgb, var(--glow) 1.3%, transparent) 90%,
+        transparent 100%;
     --gw-hero: 120%;
     --gw-hero2: 90%;
     --gw: 100%;
     background-image:
-        radial-gradient(var(--gw-hero) 16% at 10% 0%, var(--glow-soft), transparent 75%),
-        radial-gradient(var(--gw-hero2) 12% at 25% 3%, var(--glow-soft), transparent 75%),
+        radial-gradient(var(--gw-hero) 300px at 10% 300px, var(--glow-eased)),
+        radial-gradient(var(--gw-hero2) 480px at 25% 480px, var(--glow-eased)),
         radial-gradient(var(--gw) 24% at 100% 32%, var(--glow-soft), transparent 70%),
         radial-gradient(var(--gw) 24% at 0% 58%, var(--glow-soft), transparent 70%),
         radial-gradient(var(--gw) 24% at 100% 88%, var(--glow-soft), transparent 70%);
