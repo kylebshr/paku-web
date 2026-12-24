@@ -1,3 +1,15 @@
+/* Inter is the body face on non-Apple platforms. Apple devices match
+   -apple-system first in the font stack, so they never download it; don't
+   preload it, or they would. Variable font, Latin subset. */
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url(../fonts/inter-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 .gradient {
     background-image: linear-gradient(to bottom right, var(--header-gradient-start), var(--header-gradient-end));
 }
@@ -48,6 +60,10 @@ html.body-flow body {
   }
 }
 
+.body-flow .container {
+    max-width: 1140px;
+}
+
 .hide-mobile {
     display: none;
 }
@@ -60,6 +76,21 @@ html.body-flow body {
 
 .devices {
     margin-top: 2em;
+    height: auto;
+    object-fit: contain;
+}
+
+/* The hero stays stacked until its text column is wide enough to read well,
+   later than the rest of the grid (680px). */
+@media (max-width: 899px) {
+  .image-row.hero-row {
+    display: block;
+  }
+
+  .hero-row .columns {
+    width: 100%;
+    margin-left: 0;
+  }
 }
 
 .body-container {
@@ -223,19 +254,107 @@ html.body-flow body {
     height: calc(100% - 32px);
 }
 
-h1 {
+h1,
+h2 {
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     font-weight: 700;
     opacity: 0.85;
 }
 
-h3 {
-    opacity: 0.85;
+h1,
+h2,
+.lede {
+    text-wrap: balance;
 }
 
-h4 {
-    font-weight: 400;
+/* Homepage section titles match the hero title. */
+.body-flow h2 {
+    font-size: 4rem;
+    line-height: 1.2;
+}
+
+/* Large intro text on the homepage. */
+.lede,
+.press-list li {
+    font-size: 2.4rem;
+    line-height: 1.35;
+    letter-spacing: normal;
+    margin-bottom: 2rem;
     opacity: 0.9;
+}
+
+.press-list {
+    list-style: none;
+}
+
+@media (min-width: 550px) {
+  .body-flow h2 {
+    font-size: 4.5rem;
+  }
+
+  .lede,
+  .press-list li {
+    font-size: 3rem;
+  }
+}
+
+/* Subpages: header, then a single column of text. */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 32px;
+    padding-bottom: 48px;
+}
+
+/* Skeleton's clearfix would otherwise count as a third flex item. */
+.site-header::after {
+    content: none;
+}
+
+.site-header-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.site-header-badge {
+    display: block;
+    height: 40px;
+}
+
+.page-content h2 {
+    font-size: 1.8rem;
+    line-height: 1.5;
+    color: var(--secondary-text);
+    opacity: 1;
+}
+
+@media (min-width: 550px) {
+  .page-content h2 {
+    font-size: 2.4rem;
+  }
+}
+
+.last-updated {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--secondary-text);
+}
+
+.press-gallery {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 2.5rem;
+}
+
+.press-gallery img {
+    width: calc((100% - 32px) / 3);
+    height: auto;
+    align-self: flex-start;
 }
 
 p {
